@@ -9,6 +9,7 @@ import re
 import sqlite3
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta
 
 import requests
@@ -22,6 +23,10 @@ TAMANHO_PAGINA = 50          # máximo aceito pelo endpoint /proposta
 MAX_PAGINAS = int(os.getenv("MAX_PAGINAS", "400"))
 # Limite de alertas por execução (evita "enxurrada" na 1ª execução; o restante vai no dia seguinte)
 MAX_ALERTAS = int(os.getenv("MAX_ALERTAS", "80"))
+
+# Filtro geográfico opcional. Por padrão, limita as oportunidades a Minas Gerais.
+UF_FILTRO = os.getenv("UF_FILTRO", "MG")
+MUNICIPIOS_FILTRO = os.getenv("MUNICIPIOS_FILTRO", "")
 
 REGEX_FILTRO = re.compile(
     r"\b("
@@ -157,6 +162,36 @@ def montar_mensagem(item, link):
     )
 
 
+def normalizar_texto(texto):
+    texto = unicodedata.normalize("NFKD", str(texto or "").strip())
+    return "".join(c for c in texto if not unicodedata.combining(c)).casefold()
+
+
+def corresponde_local(item):
+    unidade = item.get("unidadeOrgao") or {}
+    uf = normalizar_texto(unidade.get("ufSigla"))
+
+    ufs_permitidas = {
+        normalizar_texto(valor)
+        for valor in UF_FILTRO.split(",")
+        if normalizar_texto(valor)
+    }
+    if ufs_permitidas and uf not in ufs_permitidas:
+        return False
+
+    municipios_permitidos = {
+        normalizar_texto(valor)
+        for valor in MUNICIPIOS_FILTRO.split(",")
+        if normalizar_texto(valor)
+    }
+    if municipios_permitidos:
+        municipio = normalizar_texto(unidade.get("municipioNome"))
+        if municipio not in municipios_permitidos:
+            return False
+
+    return True
+
+
 # ---------------------------------------------------------------- PNCP
 def buscar_pagina(pagina, data_final):
     """Retorna o JSON de uma página (dict) ou None se não houver dados."""
@@ -203,6 +238,8 @@ def processar_oportunidades():
             analisados += 1
             objeto = item.get("objetoCompra") or ""
             if not REGEX_FILTRO.search(objeto):
+                continue
+            if not corresponde_local(item):
                 continue
 
             org = item.get("orgaoEntidade") or {}
