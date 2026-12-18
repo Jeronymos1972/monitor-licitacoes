@@ -159,11 +159,11 @@ def buscar_pagina(pagina, data_final):
     """Retorna o JSON de uma página (dict) ou None se não houver dados."""
     endpoint = f"{API_BASE_URL}/v1/contratacoes/proposta"
     params = {
-    "dataFinal": data_final,
-    "pagina": pagina,
-    "tamanhoPagina": TAMANHO_PAGINA,
-    "uf": UF_FILTRO,
-}
+        "dataFinal": data_final,
+        "pagina": pagina,
+        "tamanhoPagina": TAMANHO_PAGINA,
+        "uf": UF_FILTRO,
+    }
     headers = {"User-Agent": "monitor-licitacoes-geociencias/2.0", "Accept": "application/json"}
     for tentativa in range(5):
         try:
@@ -203,14 +203,14 @@ def processar_oportunidades():
         print(f"[*] Página {pagina}/{total_paginas}: {len(itens)} itens")
 
         for item in itens:
-           analisados += 1
+            analisados += 1
 
             # Filtro geográfico: somente Minas Gerais
-           unidade = item.get("unidadeOrgao") or {}
-           uf = str(unidade.get("ufSigla") or "").strip().upper()
+            unidade = item.get("unidadeOrgao") or {}
+            uf = str(unidade.get("ufSigla") or "").strip().upper()
 
-           if uf != UF_FILTRO:
-               continue
+            if uf != UF_FILTRO:
+                continue
 
             # Filtro temático: geologia ou hidrogeologia
             objeto = item.get("objetoCompra") or ""
