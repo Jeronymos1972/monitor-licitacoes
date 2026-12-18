@@ -202,7 +202,7 @@ def processar_oportunidades():
         itens = dados.get("data") or []
         print(f"[*] Página {pagina}/{total_paginas}: {len(itens)} itens")
 
-                for item in itens:
+       for item in itens:
             analisados += 1
 
             # Filtro geográfico: somente Minas Gerais
