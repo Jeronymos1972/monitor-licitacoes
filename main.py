@@ -158,7 +158,12 @@ def montar_mensagem(item, link):
 def buscar_pagina(pagina, data_final):
     """Retorna o JSON de uma página (dict) ou None se não houver dados."""
     endpoint = f"{API_BASE_URL}/v1/contratacoes/proposta"
-    params = {"dataFinal": data_final, "pagina": pagina, "tamanhoPagina": TAMANHO_PAGINA}
+    params = {
+    "dataFinal": data_final,
+    "pagina": pagina,
+    "tamanhoPagina": TAMANHO_PAGINA,
+    "uf": UF_FILTRO,
+}
     headers = {"User-Agent": "monitor-licitacoes-geociencias/2.0", "Accept": "application/json"}
     for tentativa in range(5):
         try:
