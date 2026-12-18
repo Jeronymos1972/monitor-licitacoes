@@ -195,14 +195,15 @@ def processar_oportunidades():
             erro_pncp = str(e)
             print(f"[!] {e}")
             break
+            
         if not dados:
             break
         total_paginas = int(dados.get("totalPaginas") or 1)
         itens = dados.get("data") or []
         print(f"[*] Página {pagina}/{total_paginas}: {len(itens)} itens")
 
-        for item in itens:
-           analisados += 1
+                for item in itens:
+            analisados += 1
 
             # Filtro geográfico: somente Minas Gerais
             unidade = item.get("unidadeOrgao") or {}
