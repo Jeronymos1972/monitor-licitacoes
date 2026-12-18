@@ -26,16 +26,12 @@ MAX_ALERTAS = int(os.getenv("MAX_ALERTAS", "80"))
 REGEX_FILTRO = re.compile(
     r"\b("
     r"geologia|ge[oó]logos?|geol[oó]gic[oa]s?|geotecnia|geot[eé]cnic[oa]s?|"
-    r"hidrogeologia|hidrogeol[oó]gic[oa]s?|geof[ií]sica|geof[ií]sic[oa]s?|"
-    r"po[cç]os?\s+artesianos?|perfura[cç][aã]o\s+de\s+po[cç]os?|po[cç]os?\s+de\s+monitoramento|"
-    r"sondage(m|ns)\s+(a\s+trado|rotativas?|spt|mistas?|(a|à|de)\s+percuss[aã]o|percuss[aã]o)|"
+    r"hidrogeologia|hidrogeol[oó]gic[oa]s?|"
     r"estabilidade\s+de\s+taludes?|conten[cç][aã]o\s+de\s+encostas?|mapeamento\s+geol[oó]gico|"
-    r"ensaios?\s+de\s+solos?|mec[aâ]nica\s+dos\s+solos|outorga\s+de\s+(uso\s+de\s+)?[aá]gua|"
-    r"rebaixamento\s+de\s+len[cç]ol|"
-    r"topografia|topogr[aá]fic[oa]s?|georreferenciamento|georreferenciad[oa]s?|aerofotogrametria|"
-    r"meio\s+ambiente|ambiental|licenciamento\s+ambiental|estudo\s+de\s+impacto|eia[\s/-]*rima|"
-    r"recupera[cç][aã]o\s+de\s+[aá]reas?\s+degradadas?|prad|barragem|barragens|"
-    r"recursos\s+h[ií]dricos|[aá]guas\s+subterr[aâ]neas|testes?\s+de\s+bombeamento"
+    r"outorga\s+de\s+(uso\s+de\s+)?[aá]gua|"
+    r"licenciamento\s+ambiental|estudo\s+de\s+impacto|eia[\s/-]*rima|"
+    r"barragem|barragens|"
+    r"recursos\s+h[ií]dricos|[aá]guas\s+subterr[aâ]neas"
     r")\b",
     re.IGNORECASE,
 )
