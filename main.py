@@ -217,12 +217,6 @@ def processar_oportunidades():
             if not REGEX_FILTRO.search(objeto):
                 continue
 
-    # Verifica se o objeto contém geologia ou hidrogeologia
-    objeto = item.get("objetoCompra") or ""
-
-    if not REGEX_FILTRO.search(objeto):
-        continue
-
             org = item.get("orgaoEntidade") or {}
             cnpj = org.get("cnpj") or "00000000000000"
             ano = item.get("anoCompra") or datetime.now().year
