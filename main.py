@@ -202,10 +202,20 @@ def processar_oportunidades():
         print(f"[*] Página {pagina}/{total_paginas}: {len(itens)} itens")
 
         for item in itens:
-            analisados += 1
-            objeto = item.get("objetoCompra") or ""
-            if not REGEX_FILTRO.search(objeto):
-                continue
+    analisados += 1
+
+    # Verifica se a licitação pertence a Minas Gerais
+    unidade = item.get("unidadeOrgao") or {}
+    uf = str(unidade.get("ufSigla") or "").strip().upper()
+
+    if uf != UF_FILTRO:
+        continue
+
+    # Verifica se o objeto contém geologia ou hidrogeologia
+    objeto = item.get("objetoCompra") or ""
+
+    if not REGEX_FILTRO.search(objeto):
+        continue
 
             org = item.get("orgaoEntidade") or {}
             cnpj = org.get("cnpj") or "00000000000000"
