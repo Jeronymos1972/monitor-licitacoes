@@ -36,7 +36,8 @@ REGEX_FILTRO = re.compile(
     re.IGNORECASE,
 )
 
-
+# Estado utilizado na pesquisa de licitações
+UF_FILTRO = "MG"
 # ---------------------------------------------------------------- credenciais
 def carregar_credenciais():
     """Tenta o Colab (userdata); se não estiver no Colab, usa variáveis de ambiente."""
