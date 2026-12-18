@@ -201,15 +201,21 @@ def processar_oportunidades():
         itens = dados.get("data") or []
         print(f"[*] Página {pagina}/{total_paginas}: {len(itens)} itens")
 
-        for item in itens:
-    analisados += 1
+       for item in itens:
+            analisados += 1
 
-    # Verifica se a licitação pertence a Minas Gerais
-    unidade = item.get("unidadeOrgao") or {}
-    uf = str(unidade.get("ufSigla") or "").strip().upper()
+            # Filtro geográfico: somente Minas Gerais
+            unidade = item.get("unidadeOrgao") or {}
+            uf = str(unidade.get("ufSigla") or "").strip().upper()
 
-    if uf != UF_FILTRO:
-        continue
+            if uf != UF_FILTRO:
+                continue
+
+            # Filtro temático: geologia ou hidrogeologia
+            objeto = item.get("objetoCompra") or ""
+
+            if not REGEX_FILTRO.search(objeto):
+                continue
 
     # Verifica se o objeto contém geologia ou hidrogeologia
     objeto = item.get("objetoCompra") or ""
